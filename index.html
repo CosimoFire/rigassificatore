@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Golar Tundra passo passo – Radar QN</title>
+<title>I passaggi della rigassificazione – Radar QN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap">
@@ -28,6 +28,10 @@
   .badge text { font: 700 15px var(--sans); fill: #0a2f7a; text-anchor: middle; dominant-baseline: central; }
   .badge.on circle { fill: #0a2f7a; stroke: #fff; }
   .badge.on text { fill: #fff; }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.4s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(1); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
+  #hint { transition: opacity .3s; }
+  #hint.gone { opacity: 0; }
   .tag { font: 600 12px var(--sans); fill: var(--ink-2); }
   .hit { cursor: pointer; }
 
@@ -61,8 +65,8 @@
 <body>
 <main class="radar">
   <header>
-    <h1 class="r-title">La Golar Tundra passo passo: dal gas liquido alla rete nazionale</h1>
-    <p class="r-sub">Gli otto passaggi della nave rigassificatrice (FSRU) che opererà a Piombino. Tocca un numero o usa Avanti.</p>
+    <h1 class="r-title">Dal gas liquido alla rete nazionale: i passaggi della rigassificazione</h1>
+    <p class="r-sub">Gli otto passaggi della nave rigassificatrice (FSRU) che opererà a Piombino. Clicca sui numeri nello schema, sui passaggi qui sotto o su «Avanti».</p>
   </header>
 
   <figure class="r-chart" style="margin-top:14px">
@@ -181,6 +185,10 @@
         <g class="badge" data-n="7" transform="translate(560,490)"><circle r="14"/><text>7</text></g>
         <g class="badge" data-n="8" transform="translate(640,380)"><circle r="14"/><text>8</text></g>
       </g>
+      <g id="hint" transform="translate(440,262)" pointer-events="none">
+        <circle class="pulse" r="14" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <text class="lbl" x="0" y="-26" text-anchor="middle" style="display:block">Clicca qui</text>
+      </g>
     </svg>
 
     <div class="steps" id="steps" role="tablist" aria-label="Passaggi della rigassificazione"></div>
@@ -256,7 +264,10 @@
     });
   });
 
+  var first = true;
   function go(n) {
+    if (!first) document.getElementById("hint").classList.add("gone");
+    first = false;
     cur = Math.max(1, Math.min(STEPS.length, n));
     var s = STEPS[cur - 1];
     scene.classList.add("has-step");
